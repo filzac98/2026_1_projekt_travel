@@ -8,6 +8,25 @@ body{
     height: 100vh;
 }
 
+form{
+    display: grid;;
+    gap: 1rem;
+    div{
+        display: flex;
+        flex-direction: column;
+        input{
+            width: 100%;
+        }
+    }
+}
+label{
+    display: flex;
+    span{
+        margin-left: auto;
+        color: rgb(150,150, 150);
+    }
+}
+
 #tooltip{
     position: fixed; top: 3rem; left: 0;
     z-index: 10;
