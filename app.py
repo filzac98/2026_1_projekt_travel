@@ -26,8 +26,8 @@ def show_signup():
 @app.post("/api-create-user")
 def api_create_user():
     try:
-        user_first_name = x.validate_user_first_name
-        user_last_name = x.validate_user_last_name
+        user_first_name = x.validate_user_first_name()
+        user_last_name = x.validate_user_last_name()
     except Exception as ex:
         ic(ex)
         if "company_exception user_first_name" in str(ex):
