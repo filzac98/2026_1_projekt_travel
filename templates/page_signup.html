@@ -1,0 +1,19 @@
+{% include "_header.html" %}
+
+<main>
+    <h1>Sign Up</h1>
+
+    <form mix-post="/api-create-user" autocomplete="off">
+        <input type="text" placeholder="User first name" name="user_first_name" value="Filip">
+        <input type="text" placeholder="User last name" name="user_last_name" value="Zachariassen">
+        <input type="text" placeholder="User Email" name="user_email">
+        <input type="text" placeholder="User Password" name="user_password">
+        <button>
+            Sign Up
+        </button>
+    </form>
+</main>
+
+
+
+{% include "_footer.html" %}
