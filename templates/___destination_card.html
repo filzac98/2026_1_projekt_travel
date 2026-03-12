@@ -1,0 +1,41 @@
+<article id="destination-{{ destination.destination_pk }}" class="destination-card reveal">
+    <div class="destination-head">
+        <h3>{{ destination.destination_name }}</h3>
+        <span class="pill">{{ destination.destination_type|capitalize }}</span>
+    </div>
+
+    <p class="destination-location">{{ destination.destination_city }}, {{ destination.destination_country }}</p>
+
+    <dl class="destination-meta">
+        <div>
+            <dt>Dates</dt>
+            <dd>{{ destination.destination_start_date }} to {{ destination.destination_end_date }}</dd>
+        </div>
+        <div>
+            <dt>Budget</dt>
+            <dd>${{ destination.destination_budget }}</dd>
+        </div>
+        <div>
+            <dt>Rating</dt>
+            <dd>{{ destination.destination_rating }}/5</dd>
+        </div>
+    </dl>
+
+    {% if destination.destination_notes %}
+        <p class="destination-notes">{{ destination.destination_notes }}</p>
+    {% endif %}
+
+    <div class="destination-actions">
+        <a class="btn-ghost" href="/destinations/{{ destination.destination_pk }}">Edit</a>
+        {% if user %}
+            <button
+                class="btn-danger"
+                mix-delete="/api-destinations/{{ destination.destination_pk }}"
+                data-confirm="Delete this destination?"
+                type="button"
+            >
+                Delete
+            </button>
+        {% endif %}
+    </div>
+</article>

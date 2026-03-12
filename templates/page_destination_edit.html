@@ -1,0 +1,35 @@
+{% set page_title = "Edit Destination | Travel Destinations" %}
+{% set form_method = "mix-patch" %}
+{% set form_action = "/api-destinations/" ~ destination.destination_pk %}
+{% set submit_label = "Update Destination" %}
+{% include "_header.html" %}
+
+<main class="auth-layout">
+    <section class="auth-intro reveal">
+        <p class="kicker">Update</p>
+        <h1>Edit destination details</h1>
+        <p>This page uses the exact same form layout as create, now pre-filled with existing data.</p>
+    </section>
+
+    <section class="auth-card reveal reveal-delay-1">
+        {% include "___form_destination.html" %}
+
+        <div class="edit-actions">
+            <a class="btn-ghost" href="/destinations">Back to List</a>
+            {% if user %}
+                <button
+                    class="btn-danger"
+                    mix-delete="/api-destinations/{{ destination.destination_pk }}?from=edit"
+                    data-confirm="Delete this destination?"
+                    mix-await="Deleting..."
+                    mix-done="Delete"
+                    type="button"
+                >
+                    Delete
+                </button>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+{% include "_footer.html" %}

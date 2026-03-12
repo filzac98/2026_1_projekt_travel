@@ -69,3 +69,96 @@ def validate_user_password():
     if not re.match(REGEX_USER_PASSWORD, user_password):
         raise Exception("company_exception user_password")
     return user_password
+
+##############################
+DESTINATION_PK_LENGTH = 32
+REGEX_DESTINATION_PK = f"^[a-f0-9]{{{DESTINATION_PK_LENGTH}}}$"
+
+DESTINATION_NAME_MIN = 2
+DESTINATION_NAME_MAX = 60
+REGEX_DESTINATION_NAME = f"^.{{{DESTINATION_NAME_MIN},{DESTINATION_NAME_MAX}}}$"
+
+DESTINATION_COUNTRY_MIN = 2
+DESTINATION_COUNTRY_MAX = 60
+REGEX_DESTINATION_COUNTRY = f"^.{{{DESTINATION_COUNTRY_MIN},{DESTINATION_COUNTRY_MAX}}}$"
+
+DESTINATION_CITY_MIN = 2
+DESTINATION_CITY_MAX = 60
+REGEX_DESTINATION_CITY = f"^.{{{DESTINATION_CITY_MIN},{DESTINATION_CITY_MAX}}}$"
+
+REGEX_DESTINATION_DATE = r"^\d{4}-\d{2}-\d{2}$"
+REGEX_DESTINATION_BUDGET = r"^\d{1,7}(\.\d{1,2})?$"
+REGEX_DESTINATION_RATING = r"^[1-5]$"
+
+DESTINATION_NOTES_MIN = 0
+DESTINATION_NOTES_MAX = 500
+REGEX_DESTINATION_NOTES = f"^.{{{DESTINATION_NOTES_MIN},{DESTINATION_NOTES_MAX}}}$"
+
+DESTINATION_TYPES = [
+    "beach",
+    "city",
+    "mountain",
+    "roadtrip",
+    "nature",
+    "culture"
+]
+
+def validate_destination_pk(raw_pk=None):
+    destination_pk = (raw_pk or "").strip()
+    if not re.match(REGEX_DESTINATION_PK, destination_pk):
+        raise Exception("company_exception destination_pk")
+    return destination_pk
+
+def validate_destination_name():
+    destination_name = request.form.get("destination_name", "").strip()
+    if not re.match(REGEX_DESTINATION_NAME, destination_name):
+        raise Exception("company_exception destination_name")
+    return destination_name
+
+def validate_destination_country():
+    destination_country = request.form.get("destination_country", "").strip()
+    if not re.match(REGEX_DESTINATION_COUNTRY, destination_country):
+        raise Exception("company_exception destination_country")
+    return destination_country
+
+def validate_destination_city():
+    destination_city = request.form.get("destination_city", "").strip()
+    if not re.match(REGEX_DESTINATION_CITY, destination_city):
+        raise Exception("company_exception destination_city")
+    return destination_city
+
+def validate_destination_start_date():
+    destination_start_date = request.form.get("destination_start_date", "").strip()
+    if not re.match(REGEX_DESTINATION_DATE, destination_start_date):
+        raise Exception("company_exception destination_start_date")
+    return destination_start_date
+
+def validate_destination_end_date():
+    destination_end_date = request.form.get("destination_end_date", "").strip()
+    if not re.match(REGEX_DESTINATION_DATE, destination_end_date):
+        raise Exception("company_exception destination_end_date")
+    return destination_end_date
+
+def validate_destination_budget():
+    destination_budget = request.form.get("destination_budget", "").strip()
+    if not re.match(REGEX_DESTINATION_BUDGET, destination_budget):
+        raise Exception("company_exception destination_budget")
+    return destination_budget
+
+def validate_destination_rating():
+    destination_rating = request.form.get("destination_rating", "").strip()
+    if not re.match(REGEX_DESTINATION_RATING, destination_rating):
+        raise Exception("company_exception destination_rating")
+    return destination_rating
+
+def validate_destination_type():
+    destination_type = request.form.get("destination_type", "").strip().lower()
+    if destination_type not in DESTINATION_TYPES:
+        raise Exception("company_exception destination_type")
+    return destination_type
+
+def validate_destination_notes():
+    destination_notes = request.form.get("destination_notes", "").strip()
+    if not re.match(REGEX_DESTINATION_NOTES, destination_notes):
+        raise Exception("company_exception destination_notes")
+    return destination_notes

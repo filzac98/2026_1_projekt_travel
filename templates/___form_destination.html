@@ -1,0 +1,118 @@
+<form {{ form_method }}="{{ form_action }}" autocomplete="off" class="form-stack destination-form">
+    <div class="field">
+        <label>Destination name <span>{{ x.DESTINATION_NAME_MIN }} to {{ x.DESTINATION_NAME_MAX }} characters</span></label>
+        <input
+            type="text"
+            name="destination_name"
+            placeholder="e.g. Kyoto Spring Journey"
+            value="{{ destination.get('destination_name', '') }}"
+            mix-validate="{{ x.REGEX_DESTINATION_NAME }}"
+            required
+        >
+    </div>
+
+    <div class="field-grid">
+        <div class="field">
+            <label>Country <span>{{ x.DESTINATION_COUNTRY_MIN }} to {{ x.DESTINATION_COUNTRY_MAX }} characters</span></label>
+            <input
+                type="text"
+                name="destination_country"
+                placeholder="Japan"
+                value="{{ destination.get('destination_country', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_COUNTRY }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>City <span>{{ x.DESTINATION_CITY_MIN }} to {{ x.DESTINATION_CITY_MAX }} characters</span></label>
+            <input
+                type="text"
+                name="destination_city"
+                placeholder="Kyoto"
+                value="{{ destination.get('destination_city', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_CITY }}"
+                required
+            >
+        </div>
+    </div>
+
+    <div class="field-grid">
+        <div class="field">
+            <label>Start date <span>YYYY-MM-DD</span></label>
+            <input
+                type="date"
+                name="destination_start_date"
+                value="{{ destination.get('destination_start_date', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_DATE }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>End date <span>YYYY-MM-DD</span></label>
+            <input
+                type="date"
+                name="destination_end_date"
+                value="{{ destination.get('destination_end_date', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_DATE }}"
+                required
+            >
+        </div>
+    </div>
+
+    <div class="field-grid">
+        <div class="field">
+            <label>Estimated budget (USD) <span>Up to 7 digits</span></label>
+            <input
+                type="number"
+                name="destination_budget"
+                placeholder="1500"
+                min="0"
+                step="0.01"
+                value="{{ destination.get('destination_budget', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_BUDGET }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>Rating <span>1 to 5</span></label>
+            <input
+                type="number"
+                name="destination_rating"
+                min="1"
+                max="5"
+                step="1"
+                value="{{ destination.get('destination_rating', '') }}"
+                mix-validate="{{ x.REGEX_DESTINATION_RATING }}"
+                required
+            >
+        </div>
+    </div>
+
+    <div class="field">
+        <label>Type <span>Travel style</span></label>
+        <select name="destination_type" required>
+            {% for type in destination_types %}
+                <option value="{{ type }}" {% if destination.get('destination_type', '') == type %}selected{% endif %}>
+                    {{ type|capitalize }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="field">
+        <label>Notes <span>Max {{ x.DESTINATION_NOTES_MAX }} characters</span></label>
+        <textarea
+            name="destination_notes"
+            rows="5"
+            placeholder="What should this trip include?"
+            mix-validate="{{ x.REGEX_DESTINATION_NOTES }}"
+        >{{ destination.get('destination_notes', '') }}</textarea>
+    </div>
+
+    <button class="btn-primary" mix-await="Saving..." mix-done="{{ submit_label }}">
+        {{ submit_label }}
+    </button>
+</form>
