@@ -1,7 +1,35 @@
+{% set page_title = "Profile | Travel Destinations" %}
 {% include "_header.html" %}
 
-<main>
-    
+<main class="profile-layout reveal">
+	<section class="profile-hero">
+		<p class="kicker">Account</p>
+		<h1>Hello, {{ user.user_first_name }} {{ user.user_last_name }}</h1>
+		<p>Your account is active and ready for destination management.</p>
+	</section>
+
+	<section class="profile-card reveal reveal-delay-1">
+		<div class="meta-row">
+			<span>First name</span>
+			<strong>{{ user.user_first_name }}</strong>
+		</div>
+		<div class="meta-row">
+			<span>Last name</span>
+			<strong>{{ user.user_last_name }}</strong>
+		</div>
+		<div class="meta-row">
+			<span>Email</span>
+			<strong>{{ user.user_email }}</strong>
+		</div>
+		<div class="meta-row">
+			<span>User ID</span>
+			<strong>{{ user.user_pk }}</strong>
+		</div>
+
+		<div class="actions">
+			<a class="btn-primary" href="/logout">Log out</a>
+		</div>
+	</section>
 </main>
 
 

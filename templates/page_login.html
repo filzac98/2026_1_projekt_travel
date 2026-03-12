@@ -1,28 +1,47 @@
+{% set page_title = "Login | Travel Destinations" %}
 {% include "_header.html" %}
 
-<main>
-    <h1>Log In</h1>
+<main class="auth-layout">
+    <section class="auth-intro reveal">
+        <p class="kicker">Welcome Back</p>
+        <h1>Log in and continue</h1>
+        <p>
+            Access your profile and continue working on your travel destination records.
+        </p>
+    </section>
 
-    <form mix-post="/api-login" autocomplete="off">
+    <section class="auth-card reveal reveal-delay-1">
+        <form mix-post="/api-login" autocomplete="off" class="form-stack">
+            <div class="field">
+                <label>Email <span>Must be a valid email address</span></label>
+                <input
+                    type="email"
+                    placeholder="you@example.com"
+                    name="user_email"
+                    value=""
+                    mix-validate="{{x.REGEX_USER_EMAIL}}"
+                >
+            </div>
 
-        <div>   
-                <label for="">Email <span> Must be a valid email address </span>
-                </label>
-        <input type="text" placeholder="User Email" name="user_email" value="" 
-        mix-validate="{{x.REGEX_USER_EMAIL}}">
-        </div>
-    
-        <div>
-            <label for="">Password <span> {{ x.USER_PASSWORD_MIN}} to {{x.USER_PASSWORD_MAX}} characters </span>
-            </label>
-        <input type="text" placeholder="User Password" name="user_password" value="" 
-        mix-validate="{{x.REGEX_USER_PASSWORD}}">
-        </div>
+            <div class="field">
+                <label>Password <span>{{ x.USER_PASSWORD_MIN}} to {{x.USER_PASSWORD_MAX}} characters</span></label>
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        placeholder="Your password"
+                        name="user_password"
+                        value=""
+                        mix-validate="{{x.REGEX_USER_PASSWORD}}"
+                    >
+                    <button type="button" class="btn-ghost js-toggle-password">Show</button>
+                </div>
+            </div>
 
-        <button>
-            Log In
-        </button>
-    </form>
+            <button class="btn-primary" mix-await="Logging in..." mix-done="Log In">
+                Log In
+            </button>
+        </form>
+    </section>
 </main>
 
 
