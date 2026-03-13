@@ -1,9 +1,18 @@
+{% set page_title = "Sign Up | Travel Destinations" %}
 {% include "_header.html" %}
 
-<main>
-    <h1>Sign Up</h1>
+<main class="auth-layout">
+    <section class="auth-intro reveal">
+        <p class="kicker">Project 1</p>
+        <h1>Create your traveler account</h1>
+        <p>
+            Join the registry and start managing destination data with a clean, fast workflow.
+        </p>
+    </section>
 
-    {% include "___form_signup.html" %}
+    <section class="auth-card reveal reveal-delay-1">
+        {% include "___form_signup.html" %}
+    </section>
 </main>
 
 

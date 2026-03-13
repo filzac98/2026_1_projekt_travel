@@ -3,23 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/app.css">
-    <title>Document</title>
+    <title>{{ page_title if page_title else "Travel Destinations" }}</title>
 </head>
 <body>
 
     <div id="tooltip"></div>
+    <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+    <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-    <nav>
-        <a href="/">Home</a>
-        <a href="/signup">Sign Up</a>
-        
-        {% if not user %} 
-            <a href="/login">Login</a>
-        {% else %}
-            <a href="/logout">Logout</a>
-        {% endif %}
+    <nav class="top-nav">
+        <div class="brand">
+            <span class="brand-mark">TD</span>
+            <span class="brand-text">Travel Destinations</span>
+        </div>
 
+        <div class="nav-links">
+            <a href="/destinations">Destinations</a>
+            {% if user %}
+                <a href="/destinations/new">New</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/signup">Sign Up</a>
+                <a href="/login">Login</a>
+            {% endif %}
+        </div>
     </nav>
 
 

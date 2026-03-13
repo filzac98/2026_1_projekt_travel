@@ -1,0 +1,19 @@
+{% set page_title = "Create Destination | Travel Destinations" %}
+{% set form_method = "mix-post" %}
+{% set form_action = "/api-destinations" %}
+{% set submit_label = "Create Destination" %}
+{% include "_header.html" %}
+
+<main class="auth-layout">
+    <section class="auth-intro reveal">
+        <p class="kicker">Create</p>
+        <h1>Add a new destination</h1>
+        <p>Fill in all trip details. Front-end validation is enabled for all required fields.</p>
+    </section>
+
+    <section class="auth-card reveal reveal-delay-1">
+        {% include "___form_destination.html" %}
+    </section>
+</main>
+
+{% include "_footer.html" %}

@@ -36,6 +36,27 @@ CREATE TABLE `users` (
   `user_created_at` bigint(20) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `destinations`
+--
+
+CREATE TABLE `destinations` (
+  `destination_pk` char(32) NOT NULL,
+  `user_fk` char(32) NOT NULL,
+  `destination_name` varchar(60) NOT NULL,
+  `destination_country` varchar(60) NOT NULL,
+  `destination_city` varchar(60) NOT NULL,
+  `destination_start_date` date NOT NULL,
+  `destination_end_date` date NOT NULL,
+  `destination_budget` decimal(10,2) NOT NULL,
+  `destination_rating` tinyint(3) UNSIGNED NOT NULL,
+  `destination_type` varchar(20) NOT NULL,
+  `destination_notes` varchar(500) NOT NULL,
+  `destination_created_at` bigint(20) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Indexes for dumped tables
 --
@@ -46,6 +67,19 @@ CREATE TABLE `users` (
 ALTER TABLE `users`
   ADD PRIMARY KEY (`user_pk`),
   ADD UNIQUE KEY `user_email` (`user_email`);
+
+--
+-- Indexes for table `destinations`
+--
+ALTER TABLE `destinations`
+  ADD PRIMARY KEY (`destination_pk`),
+  ADD KEY `user_fk` (`user_fk`);
+
+--
+-- Constraints for table `destinations`
+--
+ALTER TABLE `destinations`
+  ADD CONSTRAINT `destinations_ibfk_1` FOREIGN KEY (`user_fk`) REFERENCES `users` (`user_pk`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

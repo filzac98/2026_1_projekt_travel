@@ -1,0 +1,40 @@
+{% set page_title = "Destinations | Travel Destinations" %}
+{% include "_header.html" %}
+
+<main class="destination-layout">
+    <section class="list-hero reveal">
+        <p class="kicker">List View</p>
+        <h1>Travel destinations</h1>
+        <p>Browse all destinations and jump directly into editing when needed.</p>
+    </section>
+
+    <section class="destination-toolbar reveal reveal-delay-1">
+        <div>
+            <strong>{{ destinations|length }}</strong>
+            <span>destinations registered</span>
+        </div>
+        {% if user %}
+            <a class="btn-primary" href="/destinations/new">Create Destination</a>
+        {% endif %}
+    </section>
+
+    <section class="destination-list" id="destination-list">
+        {% if destinations %}
+            {% for destination in destinations %}
+                {% include "___destination_card.html" %}
+            {% endfor %}
+        {% else %}
+            <article class="destination-card empty-state">
+                <h3>No destinations yet</h3>
+                <p>Create your first destination to populate this list.</p>
+                {% if user %}
+                    <a class="btn-primary" href="/destinations/new">Create Destination</a>
+                {% else %}
+                    <a class="btn-primary" href="/login">Log In to Create</a>
+                {% endif %}
+            </article>
+        {% endif %}
+    </section>
+</main>
+
+{% include "_footer.html" %}

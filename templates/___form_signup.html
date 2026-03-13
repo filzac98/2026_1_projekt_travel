@@ -1,34 +1,53 @@
-<form mix-post="/api-create-user" autocomplete="off">
+<form mix-post="/api-create-user" autocomplete="off" class="form-stack">
 
-        <div>
-            <label for="">First name <span> {{ x.USER_FIRST_NAME_MIN}} to {{x.USER_FIRST_NAME_MAX}} characters </span>
-            </label>
-        <input type="text" placeholder="User first name" name="user_first_name" value="" 
-        mix-validate="{{x.REGEX_USER_FIRST_NAME}}">
+        <div class="field">
+            <label>First name <span>{{ x.USER_FIRST_NAME_MIN}} to {{x.USER_FIRST_NAME_MAX}} characters</span></label>
+            <input
+                type="text"
+                placeholder="First name"
+                name="user_first_name"
+                value=""
+                mix-validate="{{x.REGEX_USER_FIRST_NAME}}"
+            >
         </div>
 
-        <div>
-            <label for="">Last name <span> {{ x.USER_LAST_NAME_MIN}} to {{x.USER_LAST_NAME_MAX}} characters </span>
-            </label>
-        <input type="text" placeholder="User last name" name="user_last_name" value="" 
-        mix-validate="{{x.REGEX_USER_LAST_NAME}}">
+        <div class="field">
+            <label>Last name <span>{{ x.USER_LAST_NAME_MIN}} to {{x.USER_LAST_NAME_MAX}} characters</span></label>
+            <input
+                type="text"
+                placeholder="Last name"
+                name="user_last_name"
+                value=""
+                mix-validate="{{x.REGEX_USER_LAST_NAME}}"
+            >
         </div>
 
-        <div>   
-                <label for="">Email <span> Must be a valid email address </span>
-                </label>
-        <input type="text" placeholder="User Email" name="user_email" value="" 
-        mix-validate="{{x.REGEX_USER_EMAIL}}">
-        </div>
-    
-        <div>
-            <label for="">Password <span> {{ x.USER_PASSWORD_MIN}} to {{x.USER_PASSWORD_MAX}} characters </span>
-            </label>
-        <input type="text" placeholder="User Password" name="user_password" value="" 
-        mix-validate="{{x.REGEX_USER_PASSWORD}}">
+        <div class="field">
+            <label>Email <span>Must be a valid email address</span></label>
+            <input
+                type="email"
+                placeholder="you@example.com"
+                name="user_email"
+                value=""
+                mix-validate="{{x.REGEX_USER_EMAIL}}"
+            >
         </div>
 
-        <button>
+        <div class="field">
+            <label>Password <span>{{ x.USER_PASSWORD_MIN}} to {{x.USER_PASSWORD_MAX}} characters</span></label>
+            <div class="password-wrap">
+                <input
+                    type="password"
+                    placeholder="Choose a secure password"
+                    name="user_password"
+                    value=""
+                    mix-validate="{{x.REGEX_USER_PASSWORD}}"
+                >
+                <button type="button" class="btn-ghost js-toggle-password">Show</button>
+            </div>
+        </div>
+
+        <button class="btn-primary" mix-await="Creating account..." mix-done="Sign Up">
             Sign Up
         </button>
     </form>
